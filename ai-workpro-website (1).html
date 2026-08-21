@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI WorkPro — an intelligent workplace productivity platform.">
+<title>AI WorkPro — Workplace AI</title>
+<style>
+:root{
+  --bg:#f6f7fb;--surface:#fff;--surface2:#f0f2f8;--text:#101426;--muted:#697086;
+  --line:#e4e7ef;--primary:#635bff;--primary2:#8b5cf6;--cyan:#06b6d4;
+  --green:#10b981;--amber:#f59e0b;--red:#ef4444;--shadow:0 18px 55px rgba(31,35,55,.10);
+  --radius:20px;
+}
+[data-theme="dark"]{
+  --bg:#090b13;--surface:#111521;--surface2:#181d2a;--text:#f5f7ff;--muted:#9aa3b8;
+  --line:#272e3d;--shadow:0 18px 55px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:260px;position:fixed;inset:0 auto 0 0;background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;z-index:20;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:8px 10px 20px}
+.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--cyan));display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(99,91,255,.28)}
+.brand strong{display:block;font-size:15px}.brand small{color:var(--muted);font-size:10px}
+.nav-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);padding:16px 10px 8px;font-weight:800}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:11px;font-weight:650}
+.nav button:hover{background:var(--surface2);color:var(--text)}.nav button.active{background:rgba(99,91,255,.11);color:var(--primary)}
+.nav .icon{width:22px;text-align:center}.badge{margin-left:auto;background:var(--primary);color:white;border-radius:20px;padding:2px 7px;font-size:9px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.profile{display:flex;gap:10px;align-items:center;padding:10px}.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:11px}
+.main{margin-left:260px;width:calc(100% - 260px)}
+.topbar{height:68px;position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.menu{display:none;border:0;background:transparent;font-size:22px;color:var(--text)}
+.search{max-width:420px;flex:1;position:relative}.search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);color:var(--text);outline:0}.search span{position:absolute;left:13px;top:9px}
+.top-actions{margin-left:auto;display:flex;gap:8px}.icon-btn{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:12px;color:var(--muted)}
+.content{padding:30px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block;animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:24px}.hero h1{font-size:32px;line-height:1.1;margin:0 0 7px;letter-spacing:-1px}.hero p{margin:0;color:var(--muted)}.primary{border:0;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));padding:12px 18px;border-radius:12px;font-weight:750;box-shadow:0 10px 25px rgba(99,91,255,.22)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:19px}.stat-top{display:flex;justify-content:space-between}.stat-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface2)}.stat h2{margin:16px 0 2px;font-size:27px}.stat p{margin:0;color:var(--muted);font-size:12px}.trend{font-size:11px;color:var(--green);font-weight:750;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.card-pad{padding:21px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-head h3{margin:0;font-size:15px}.section-head span{font-size:11px;color:var(--muted)}
+.activity{display:grid;gap:0}.activity-row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.activity-row:last-child{border-bottom:0}.dot{width:9px;height:9px;border-radius:50%;margin-top:7px;background:var(--primary);flex:none}.activity-row b{font-size:13px}.activity-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:16px;text-align:left;border-radius:14px}.quick button:hover{border-color:var(--primary)}.quick strong{display:block;font-size:12px}.quick small{color:var(--muted)}
+.tool-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.tool-head .tool-icon{width:48px;height:48px;border-radius:15px;background:rgba(99,91,255,.11);display:grid;place-items:center;font-size:22px}.tool-head h2{margin:0;font-size:23px}.tool-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.panel h3{margin:0 0 16px;font-size:14px}
+label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}.field{margin-bottom:15px}input,textarea,select{width:100%;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:11px 12px;border-radius:11px;outline:0}textarea{min-height:130px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,91,255,.1)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--line);background:var(--surface);padding:7px 10px;border-radius:20px;font-size:11px;color:var(--muted)}.chip.selected{background:var(--primary);color:#fff;border-color:var(--primary)}
+.output{min-height:390px;background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:18px;white-space:pre-wrap;font-size:13px}.empty{height:350px;display:grid;place-items:center;text-align:center;color:var(--muted)}.empty div{font-size:38px;margin-bottom:8px}
+.output-actions{display:flex;gap:7px;margin-bottom:12px}.secondary{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:8px 12px;border-radius:10px;font-size:11px;font-weight:700}
+.chat{height:calc(100vh - 160px);min-height:540px;display:flex;flex-direction:column;overflow:hidden}.messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}.msg{display:flex;gap:9px;max-width:78%}.msg.user{align-self:flex-end;flex-direction:row-reverse}.bubble{padding:12px 15px;border-radius:15px;background:var(--surface2);font-size:13px}.user .bubble{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}.chat-input{border-top:1px solid var(--line);padding:13px;display:flex;gap:8px}.chat-input textarea{min-height:44px;max-height:110px}.send{width:46px;border:0;border-radius:12px;background:var(--primary);color:#fff}
+.toast{position:fixed;right:22px;bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;display:none;z-index:100}.toast.show{display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.48);backdrop-filter:blur(5px);z-index:50;place-items:center;padding:20px}.modal.open{display:grid}.modal-box{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:23px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.close{border:0;background:var(--surface2);color:var(--text);width:34px;height:34px;border-radius:10px}
+@media(max-width:1100px){.stats{grid-template-columns:1fr 1fr}.grid2,.tool-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:none}.main{margin-left:0;width:100%}.menu{display:block}.topbar{padding:0 14px}.content{padding:20px 14px}.stats{grid-template-columns:1fr 1fr}.hero{align-items:flex-start;flex-direction:column}.row{grid-template-columns:1fr}.search{display:none}.chat{height:calc(100vh - 125px);min-height:450px}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}.top-actions .icon-btn:nth-child(1){display:none}.hero h1{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><strong>AI WorkPro</strong><small>Workplace intelligence</small></div></div>
+  <div class="nav-title">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="icon">⌂</span>Dashboard</button>
+    <button data-page="email"><span class="icon">✉</span>Email Studio</button>
+    <button data-page="meeting"><span class="icon">◫</span>Meeting AI</button>
+    <button data-page="tasks"><span class="icon">✓</span>Task Planner</button>
+    <button data-page="research"><span class="icon">⌕</span>Research</button>
+    <button data-page="chat"><span class="icon">◉</span>AI Copilot <span class="badge">NEW</span></button>
+  </nav>
+  <div class="nav-title">Manage</div>
+  <nav class="nav">
+    <button data-page="projects"><span class="icon">▦</span>Projects</button>
+    <button data-page="documents"><span class="icon">▤</span>Documents</button>
+    <button id="settingsBtn"><span class="icon">⚙</span>Settings</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav" id="themeBtn" style="width:100%;border:0;background:transparent;text-align:left;padding:8px 10px;color:var(--muted)">☾ <span style="margin-left:8px">Toggle appearance</span></button>
+    <div class="profile"><div class="avatar">NK</div><div><b style="font-size:12px">Workspace Owner</b><small>Pro workspace</small></div></div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="menu" id="menu">☰</button><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search your workspace…"></div><div class="top-actions"><button class="icon-btn" title="Notifications" onclick="toast('No new notifications')">♢</button><button class="icon-btn" title="Settings" id="topSettings">⚙</button></div></header>
+<section class="content">
+
+<div class="page active" id="dashboard">
+  <div class="hero"><div><h1>Work smarter with AI.</h1><p>Your command center for writing, meetings, tasks, research and decisions.</p></div><button class="primary" onclick="openPage('chat')">✦ Ask AI Copilot</button></div>
+  <div class="stats">
+    <div class="card stat"><div class="stat-top"><div class="stat-icon">✉</div><span>↗</span></div><h2>24</h2><p>AI-assisted emails</p><div class="trend">+18% this month</div></div>
+    <div class="card stat"><div class="stat-top"><div class="stat-icon">◫</div><span>↗</span></div><h2>18</h2><p>Meetings processed</p><div class="trend">+12% this month</div></div>
+    <div class="card stat"><div class="stat-top"><div class="stat-icon">✓</div><span>↗</span></div><h2>42</h2><p>Tasks organized</p><div class="trend">+23% this month</div></div>
+    <div class="card stat"><div class="stat-top"><div class="stat-icon">⌕</div><span>↗</span></div><h2>9</h2><p>Research sessions</p><div class="trend">+7% this month</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card card-pad"><div class="section-head"><h3>Recent activity</h3><span>Live workspace</span></div><div class="activity">
+      <div class="activity-row"><i class="dot"></i><div><b>Follow-up email drafted</b><small>Client communication · 2 minutes ago</small></div></div>
+      <div class="activity-row"><i class="dot" style="background:var(--cyan)"></i><div><b>Q3 planning meeting summarized</b><small>3 decisions · 6 actions · 1 hour ago</small></div></div>
+      <div class="activity-row"><i class="dot" style="background:var(--green)"></i><div><b>Sprint schedule optimized</b><small>12 tasks · 3 dependencies · 3 hours ago</small></div></div>
+      <div class="activity-row"><i class="dot" style="background:var(--amber)"></i><div><b>Competitive research completed</b><small>18 findings · Yesterday</small></div></div>
+    </div></div>
+    <div class="card card-pad"><div class="section-head"><h3>Quick actions</h3><span>Start instantly</span></div><div class="quick">
+      <button onclick="openPage('email')"><strong>✉ Draft email</strong><small>Professional writing</small></button>
+      <button onclick="openPage('meeting')"><strong>◫ Summarize</strong><small>Extract decisions</small></button>
+      <button onclick="openPage('tasks')"><strong>✓ Plan my day</strong><small>Prioritize work</small></button>
+      <button onclick="openPage('research')"><strong>⌕ Research</strong><small>Explore a topic</small></button>
+    </div></div>
+  </div>
+</div>
+
+<div class="page" id="email"><div class="tool-head"><div class="tool-icon">✉</div><div><h2>Email Studio</h2><p>Create clear, persuasive workplace emails in seconds.</p></div></div>
+<div class="tool-grid"><div class="panel"><h3>Email brief</h3>
+<div class="field"><label>Recipient</label><input id="emailTo" placeholder="e.g. Client, manager, team"></div>
+<div class="row"><div class="field"><label>Tone</label><select id="emailTone"><option>Professional</option><option>Friendly</option><option>Formal</option><option>Persuasive</option><option>Empathetic</option></select></div><div class="field"><label>Purpose</label><select id="emailPurpose"><option>Follow-up</option><option>Request</option><option>Update</option><option>Proposal</option><option>Thank you</option><option>Introduction</option></select></div></div>
+<div class="field"><label>Key points</label><textarea id="emailPoints" placeholder="What needs to be communicated? Include context, deadlines and desired action."></textarea></div>
+<div class="field"><label>Length</label><div class="chips"><button class="chip selected">Concise</button><button class="chip">Standard</button><button class="chip">Detailed</button></div></div>
+<button class="primary" style="width:100%" onclick="generateEmail()">Generate email</button></div>
+<div class="panel"><div class="output-actions"><button class="secondary" onclick="copyOutput('emailOutput')">Copy</button><button class="secondary" onclick="generateEmail()">Regenerate</button></div><div class="output" id="emailOutput"><div class="empty"><div>✉</div><span>Your polished email will appear here.</span></div></div></div></div></div>
+
+<div class="page" id="meeting"><div class="tool-head"><div class="tool-icon">◫</div><div><h2>Meeting AI</h2><p>Turn messy notes or transcripts into decisions and action plans.</p></div></div>
+<div class="tool-grid"><div class="panel"><h3>Meeting input</h3><div class="field"><label>Meeting title</label><input id="meetingTitle" placeholder="Q3 planning review"></div><div class="field"><label>Notes or transcript</label><textarea id="meetingNotes" style="min-height:260px" placeholder="Paste meeting notes, transcript or bullet points…"></textarea></div><button class="primary" style="width:100%" onclick="summarizeMeeting()">Analyze meeting</button></div>
+<div class="panel"><div class="output-actions"><button class="secondary" onclick="copyOutput('meetingOutput')">Copy</button></div><div class="output" id="meetingOutput"><div class="empty"><div>◫</div><span>Decisions, actions, owners, risks and deadlines will appear here.</span></div></div></div></div></div>
+
+<div class="page" id="tasks"><div class="tool-head"><div class="tool-icon">✓</div><div><h2>Task Planner</h2><p>Turn a list of work into an intelligent, realistic schedule.</p></div></div>
+<div class="tool-grid"><div class="panel"><h3>Today's workload</h3><div class="field"><label>Tasks</label><textarea id="taskInput" placeholder="Prepare report — Friday — high&#10;Review design — tomorrow — medium&#10;Update wiki — next week — low"></textarea></div><div class="row"><div class="field"><label>Available hours</label><select id="hours"><option>6</option><option selected>8</option><option>10</option></select></div><div class="field"><label>Goal</label><select><option>Meet deadlines</option><option>Maximize impact</option><option>Balanced workload</option></select></div></div><button class="primary" style="width:100%" onclick="planTasks()">Build my schedule</button></div>
+<div class="panel"><div class="output-actions"><button class="secondary" onclick="copyOutput('taskOutput')">Copy</button></div><div class="output" id="taskOutput"><div class="empty"><div>✓</div><span>Your optimized day will appear here.</span></div></div></div></div></div>
+
+<div class="page" id="research"><div class="tool-head"><div class="tool-icon">⌕</div><div><h2>Research Lab</h2><p>Structure questions, findings and recommendations without losing the evidence trail.</p></div></div>
+<div class="tool-grid"><div class="panel"><h3>Research brief</h3><div class="field"><label>Topic</label><input id="researchTopic" placeholder="e.g. AI adoption in African SMEs"></div><div class="row"><div class="field"><label>Depth</label><select id="researchDepth"><option>Brief</option><option selected>Standard</option><option>Deep analysis</option></select></div><div class="field"><label>Focus</label><select><option>General</option><option>Market</option><option>Technical</option><option>Competitive</option></select></div></div><div class="field"><label>Questions / context</label><textarea id="researchContext" placeholder="What decisions will this research support?"></textarea></div><button class="primary" style="width:100%" onclick="research()">Create research brief</button></div>
+<div class="panel"><div class="output-actions"><button class="secondary" onclick="copyOutput('researchOutput')">Copy</button></div><div class="output" id="researchOutput"><div class="empty"><div>⌕</div><span>Your structured research brief will appear here.</span></div></div></div></div></div>
+
+<div class="page" id="chat"><div class="tool-head"><div class="tool-icon">◉</div><div><h2>AI Copilot</h2><p>Your conversational workplace assistant.</p></div></div>
+<div class="card chat"><div class="messages" id="messages"><div class="msg"><div class="avatar">✦</div><div class="bubble">Hi! I'm your AI WorkPro Copilot. Ask me to draft, plan, summarize, brainstorm or explain something.</div></div></div><div class="chat-input"><textarea id="chatInput" rows="1" placeholder="Ask anything about your work…"></textarea><button class="send" onclick="sendChat()">➤</button></div></div></div>
+
+<div class="page" id="projects"><div class="hero"><div><h1>Projects</h1><p>Organize work into focused spaces.</p></div><button class="primary" onclick="toast('Project creation is ready for backend connection')">＋ New project</button></div><div class="stats"><div class="card stat"><h2>4</h2><p>Active projects</p></div><div class="card stat"><h2>27</h2><p>Open tasks</p></div><div class="card stat"><h2>82%</h2><p>On-track progress</p></div><div class="card stat"><h2>6</h2><p>Team members</p></div></div></div>
+
+<div class="page" id="documents"><div class="hero"><div><h1>Documents</h1><p>Bring your workplace knowledge into one searchable AI workspace.</p></div><button class="primary" onclick="toast('Upload interface opened — connect storage/backend to enable files')">＋ Upload</button></div><div class="card card-pad"><div class="section-head"><h3>Knowledge library</h3><span>Ready for document intelligence</span></div><div class="empty"><div>▤</div><span>Upload reports, policies, proposals and meeting documents to analyze them with AI.</span></div></div></div>
+
+</section>
+</main>
+</div>
+
+<div class="modal" id="settingsModal"><div class="modal-box"><div class="modal-head"><h3>Workspace settings</h3><button class="close" onclick="closeSettings()">×</button></div><div style="margin-top:20px"><div class="field"><label>Workspace name</label><input value="AI WorkPro"></div><div class="field"><label>Default AI response style</label><select><option>Professional and concise</option><option>Detailed and analytical</option><option>Friendly and conversational</option></select></div><div class="field"><label>Working hours</label><div class="row"><input value="08:00"><input value="17:00"></div></div><button class="primary" style="width:100%" onclick="closeSettings();toast('Settings saved')">Save settings</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('.nav button[data-page]')];
+function openPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));document.getElementById('sidebar').classList.remove('open');}
+nav.forEach(n=>n.onclick=()=>openPage(n.dataset.page));
+document.getElementById('menu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2200)}
+function copyOutput(id){const text=document.getElementById(id).innerText;navigator.clipboard?.writeText(text);toast('Copied to clipboard')}
+function generateEmail(){
+ const to=document.getElementById('emailTo').value||'there', tone=document.getElementById('emailTone').value, purpose=document.getElementById('emailPurpose').value, points=document.getElementById('emailPoints').value||'the matter we discussed';
+ document.getElementById('emailOutput').textContent=`Subject: ${purpose}: ${points.slice(0,55)}\n\nHi ${to},\n\nI’m writing regarding ${points}.\n\nI’d like to make sure we are aligned on the next steps and timeline. Please let me know if you need any additional information from my side.\n\nCould you please confirm the next action and expected timing?\n\nThank you,\n\nBest regards,\nAI WorkPro`;
+ toast('Email generated');
+}
+function summarizeMeeting(){
+ const title=document.getElementById('meetingTitle').value||'Meeting', notes=document.getElementById('meetingNotes').value||'No notes provided.';
+ document.getElementById('meetingOutput').textContent=`${title.toUpperCase()}\n\nEXECUTIVE SUMMARY\nThe meeting focused on the main priorities, decisions and next steps contained in the supplied notes.\n\nKEY DECISIONS\n• Review the priorities captured in the notes.\n• Confirm ownership before execution.\n\nACTION ITEMS\n• Convert agreed actions into tracked tasks.\n• Confirm owners and deadlines.\n\nRISKS / OPEN QUESTIONS\n• Validate any unresolved points against the original transcript.\n\nSOURCE NOTE\nThis prototype summarizes the text provided by the user. Connect a real AI backend for production analysis.\n\nInput length: ${notes.length} characters.`;
+ toast('Meeting analysis created');
+}
+function planTasks(){
+ const tasks=document.getElementById('taskInput').value.trim()||'Prepare the most important deliverable\nReview outstanding work\nPlan tomorrow';
+ const hours=document.getElementById('hours').value;
+ const list=tasks.split('\n').filter(Boolean).slice(0,8);
+ document.getElementById('taskOutput').textContent=`OPTIMIZED ${hours}-HOUR PLAN\n\n1. DEEP WORK — ${list[0]}\n   Protect your first focus block for the highest-impact item.\n\n${list.slice(1).map((x,i)=>`${i+2}. ${x}\n   Place after the main focus block and group similar work where possible.`).join('\n\n')}\n\nAI RULES USED\n• Deadline and impact first\n• Deep work before fragmented work\n• Similar tasks grouped together\n• Buffer time reserved for interruptions`;
+ toast('Schedule optimized');
+}
+function research(){
+ const topic=document.getElementById('researchTopic').value||'your topic';
+ const context=document.getElementById('researchContext').value||'No additional context supplied.';
+ document.getElementById('researchOutput').textContent=`RESEARCH BRIEF: ${topic}\n\nOBJECTIVE\nBuild a decision-ready overview of ${topic}.\n\nKEY QUESTIONS\n• What is changing and why?\n• Who are the major stakeholders?\n• What evidence supports the main claims?\n• What opportunities and risks should decision-makers consider?\n\nANALYSIS FRAMEWORK\n1. Market / industry context\n2. Current trends\n3. Competitive or technical landscape\n4. Opportunities\n5. Risks and limitations\n6. Recommendations\n\nIMPORTANT\nThis standalone website does not perform live web research. Connect a search/research backend before presenting factual citations or claiming current findings.\n\nUSER CONTEXT\n${context}`;
+ toast('Research brief created');
+}
+function sendChat(){
+ const input=document.getElementById('chatInput'), text=input.value.trim(); if(!text)return;
+ const messages=document.getElementById('messages');
+ messages.insertAdjacentHTML('beforeend',`<div class="msg user"><div class="avatar">NK</div><div class="bubble">${escapeHtml(text)}</div></div>`);
+ input.value='';
+ setTimeout(()=>{messages.insertAdjacentHTML('beforeend',`<div class="msg"><div class="avatar">✦</div><div class="bubble">I can help with that. For production use, connect AI WorkPro to your preferred AI API so this Copilot can reason over your workspace data, documents and conversations securely.</div></div>`);messages.scrollTop=messages.scrollHeight},500);
+ messages.scrollTop=messages.scrollHeight;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+function openSettings(){document.getElementById('settingsModal').classList.add('open')}function closeSettings(){document.getElementById('settingsModal').classList.remove('open')}
+document.getElementById('settingsBtn').onclick=openSettings;document.getElementById('topSettings').onclick=openSettings;
+document.getElementById('themeBtn').onclick=()=>{const d=document.documentElement.getAttribute('data-theme')==='dark';document.documentElement.toggleAttribute('data-theme',!d);localStorage.setItem('workpro-theme',!d?'dark':'light')};
+if(localStorage.getItem('workpro-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected')});
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim()){toast('Search ready for workspace data connection')}})
+</script>
+</body>
+</html>
